@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk My Pacal My Calon Istli My Morld Sya Cantik Mwahh Mwahhh 💖</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Sacramento&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #fce4ec;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #4a2c35;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            background: #fff5f8;
+            min-height: 100vh;
+            position: relative;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            overflow-y: auto;
+            padding: 24px 20px 80px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-radius: 20px;
+            transition: background 0.5s ease;
+        }
+
+        /* Pure Black Background saat Animasi berjalan */
+        .container.dark-mode {
+            background: #000000 !important;
+            color: #ffffff;
+        }
+
+        @media (min-width: 480px) {
+            .container {
+                min-height: 90vh;
+                margin: 20px 0;
+            }
+        }
+
+        .step {
+            display: none;
+            width: 100%;
+            text-align: center;
+            animation: fadeIn 0.5s ease-in-out forwards;
+        }
+
+        .step.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .badge {
+            background: #ffb6c1;
+            color: #721c24;
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 13px;
+            margin-bottom: 15px;
+            font-weight: 600;
+            box-shadow: 0 2px 6px rgba(255, 182, 193, 0.4);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        h2 {
+            font-size: 20px;
+            margin-bottom: 8px;
+            color: #d63384;
+            font-weight: 700;
+        }
+
+        p.desc {
+            font-size: 13px;
+            color: #88606e;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            color: white;
+            border: none;
+            padding: 13px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 117, 140, 0.4);
+            transition: all 0.2s ease;
+            margin-top: 15px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 117, 140, 0.5);
+        }
+
+        .cat-img {
+            width: 180px;
+            height: 180px;
+            object-fit: contain;
+            margin: 15px 0;
+            border-radius: 15px;
+        }
+
+        /* Step 2: Items inside box */
+        .gift-items {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 300px;
+        }
+
+        .item-btn {
+            background: #fff;
+            border: 2px dashed #ff758c;
+            border-radius: 16px;
+            width: 55px;
+            height: 55px;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .item-btn.collected {
+            opacity: 0.25;
+            transform: scale(0.85);
+            pointer-events: none;
+            border-color: #ccc;
+        }
+
+        /* Step 3: Cats Grid */
+        .cats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 15px 0;
+            width: 100%;
+        }
+
+        .cat-card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 15px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: all 0.2s;
+            border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .cat-card img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+        }
+
+        /* CANVAS ANIMASI BOLA-BOLA PUTIH (BACKGROUND MURNI HITAM) */
+        #step-anim {
+            width: 100%;
+            height: 450px;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background: #000000;
+            border-radius: 15px;
+        }
+
+        #particleCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            background: #000000;
+        }
+
+        /* Step 4: Final Letter & Photos */
+        .title-special {
+            font-family: 'Sacramento', cursive;
+            font-size: 36px;
+            color: #d63384;
+            margin-bottom: 10px;
+        }
+
+        .letter-card {
+            background: white;
+            padding: 22px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: left;
+            margin-bottom: 20px;
+            line-height: 1.7;
+            font-size: 14px;
+            color: #555;
+            border: 1px solid #ffe0e9;
+        }
+
+        .photo-card {
+            background: white;
+            border-radius: 20px;
+            padding: 14px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            width: 100%;
+            border: 1px solid #ffe0e9;
+        }
+
+        .photo-card img {
+            width: 100%;
+            border-radius: 14px;
+            margin-bottom: 10px;
+            object-fit: cover;
+            max-height: 350px;
+        }
+
+        .photo-card p {
+            font-size: 13px;
+            color: #666;
+            text-align: center;
+            font-style: italic;
+        }
+
+        /* Floating Audio Control */
+        .music-player {
+            position: fixed;
+            bottom: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            padding: 10px 20px;
+            border-radius: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #d63384;
+            z-index: 999;
+            border: 1px solid #ffccd5;
+        }
+
+        .music-btn {
+            background: #ff758c;
+            color: white;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-container">
+
+        <!-- STEP 1 -->
+        <div class="step active" id="step1">
+            <div class="badge">🐱 Untuk My Pacall Bagindah Ratu Syaa Cantik Muachhh Muachhhhhhh 💛</div>
+            <h2>Bantu Bubu Bikinin Kado Buat Babyy 🎁</h2>
+            <p class="desc">Kumpulkan semua hadiah ke dalam kardus bersama si kucing!</p>
+            <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExZnVzdjB4MHlrbGthbjNmNmMwMmM3NGcydG9hNjV5eTBxZXh1aTJyZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/xwFMnHYOmHRzrV7QKv/giphy.gif" class="cat-img" alt="Kucing Lucu">
+            <button class="btn" onclick="nextStep(2)">✨ Tap untukk mulai</button>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="step" id="step2">
+            <div class="badge">🐱 Untuk My Pacall Bagindah Ratu Syaa Cantik Muachhh Muachhhhhhh 💛</div>
+            <h2>Yuk Bantu Bubu Bikin Kadonya Babyy 🎁</h2>
+            <p class="desc">Tap cemuah hadiah yang di bawah ini satu persatu buat masukin ke dalam kardus yahh babyy.</p>
+            
+            <div class="badge" id="counter-badge" style="background: #fff; border: 1px solid #ffb6c1;">0 / 6 hadiah terkumpul</div>
+            <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExcnBiYXVwbDA1Y3l4d3RqdHR0N2gzYmQxeGpxYjJhN25sZTNyNGR1NSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/JXlsVyASo5s6P1hFlI/giphy.gif" class="cat-img" alt="Kucing Kardus">
+
+            <div class="gift-items">
+                <button class="item-btn" onclick="collectGift(this)">🎀</button>
+                <button class="item-btn" onclick="collectGift(this)">❤️</button>
+                <button class="item-btn" onclick="collectGift(this)">🐬</button>
+                <button class="item-btn" onclick="collectGift(this)">🐾</button>
+                <button class="item-btn" onclick="collectGift(this)">👑</button>
+                <button class="item-btn" onclick="collectGift(this)">🌸</button>
+            </div>
+            
+            <button class="btn" id="btn-step2-next" style="display: none;" onclick="nextStep(3)">Lanjutt ✨</button>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="step" id="step3">
+            <h2>Cari Amplopnyaa Babyy ❤️</h2>
+            <p class="desc">Tap hadiahnyaa satu satuu buatt cari surat rahasianya yah babyy</p>
+            
+            <div class="cats-grid">
+                <div class="cat-card" onclick="checkCat(this, false)">
+                    <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExNG1lbzgzaWRkb3U1eGRnbmN6bzd3NjBjcHVuZWhjY2pqdDdraXVmaSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/giKdkKxdDWecg524cE/giphy.gif" alt="kucing 1">
+                </div>
+                <div class="cat-card" onclick="checkCat(this, false)">
+                    <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExNG1lbzgzaWRkb3U1eGRnbmN6bzd3NjBjcHVuZWhjY2pqdDdraXVmaSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/giKdkKxdDWecg524cE/giphy.gif" alt="kucing 2">
+                </div>
+                <div class="cat-card" onclick="checkCat(this, true)">
+                    <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExNG1lbzgzaWRkb3U1eGRnbmN6bzd3NjBjcHVuZWhjY2pqdDdraXVmaSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/giKdkKxdDWecg524cE/giphy.gif" alt="kucing rahasia">
+                </div>
+                <div class="cat-card" onclick="checkCat(this, false)">
+                    <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExNG1lbzgzaWRkb3U1eGRnbmN6bzd3NjBjcHVuZWhjY2pqdDdraXVmaSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/giKdkKxdDWecg524cE/giphy.gif" alt="kucing 4">
+                </div>
+            </div>
+
+            <div id="found-envelope" style="display: none; margin-top: 15px;">
+                <p style="font-weight: bold; color: #d63384; font-size: 16px;">KETEMUU! 💌</p>
+                <p class="desc">SURATNYAA KETEMUUU IYEAYYYYYYYYYYY</p>
+                <button class="btn" onclick="startParticleAnimation()">Bukaa Suratnyaa ✨</button>
+            </div>
+        </div>
+
+        <!-- STEP ANIMASI PARTIKEL BOLA-BOLA PUTIH (FULL BLACK) -->
+        <div class="step" id="step-anim">
+            <canvas id="particleCanvas"></canvas>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="step" id="step4">
+            <h1 class="title-special">Untuk My Princess Syaa Muachhhhhh Muachhhhhhhhhhh ❤️</h1>
+            
+            <div class="letter-card">
+                Happy Girlfriend Day, My Princess 💖<br><br>
+                Mungkin sekarang ini kita lagi ldr yah sayang, tapi yah aku selalu berharap kita bisa ngelewatin masa masa ini bareng bareng sayang, yahh kedepannyaa pasti bakal banyak rintangan yang bakal muncul di hubungan kita dan aku bener bener berharap banget kita bisa ngelewatin itu semua. Makasih yahh babyy karenaa babyy udaaa selaluu bertahan, percaya, dan tetap pilih aku meskipunn kita inii lagii dipisahin jarak.<br><br>
+                Semogaa suatuu harii nantihh kitaa ndaa lagih rayainn dari jauhh, tapi sambil aku genggam tangann babyy dann akuu hugg babyy + kitaa kiss. I love you so much my princess ❤️
+            </div>
+
+            <!-- FOTO 1 -->
+            <div class="photo-card">
+                <img src="foto1.jpeg" alt="Foto Cewe">
+                <p>"pass akuu liatt semuaa fotoo babyy tuu kayakk eumm babyy cantikk bangett... dann entahh kenapaa setiapp ngeliatt fotoo babyyy tuu rasanyaa pengenn liatt yang lamaa gituu"</p>
+            </div>
+
+            <!-- FOTO 2 -->
+            <div class="photo-card">
+                <img src="foto2.jpeg" alt="Foto Cewe">
+                <p>"jujurr sihh disinii babyyy maniss bangettt, akuu tuu selaluu dibikinn nyamann pass akuu liatinn foto fotoo babyyy gituhh❤️"</p>
+            </div>
+
+            <!-- FOTO 3 -->
+            <div class="photo-card">
+                <img src="foto3.jpeg" alt="Foto Kenangan">
+                <p>"ea si princess kecayangann akuu yangg cantikk nge papp📸"</p>
+            </div>
+
+            <div class="letter-card" style="text-align: center; background: #fff0f5;">
+                <b style="color: #d63384; font-size: 16px;">Dari aku buatt babyy 💌</b><br><br>
+                Babyy haruss bisaa jagaa dirii baikk baikk yahh sayangg. Sampaii nantihh akuu bisaa adaa di sampingg babyyy. Jujurr darii kemarinn kitaa banyaa bangett masalahh yahh kan babyyy, tapii yahhh akuu malaa jadii semakinn sayangg camaa babyyy tiapp masalahhh ituu selesaii, eumm babyyy maacii yahh karenaa babyyy celaluuu ngertiinn akuu, babyy benerr benerr cwee terbaikk buatt akuu dann makanyaa babyyy benerr benerr jadii satuu satunyaa orangg yangg akuu sayanginn. Babyy... akuu sayanggg bangetttttt camaaa kamu babyyy, babyyy barengg camaa akuu teruss yahhh❤️ babyyy, happyy girldfriend dayy sayangg🫶🏻
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Music Player Controls -->
+    <div class="music-player">
+        🎵 <span>Lagu Spesial Buat My Istli</span>
+        <button class="music-btn" onclick="toggleMusic()">▶</button>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="bg-music" loop>
+        <source src="lagu.mp3" type="audio/mpeg">
+        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=romantic-piano-112199.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        let bgMusic = document.getElementById('bg-music');
+        let giftsCollected = 0;
+        let isPlaying = false;
+
+        function nextStep(stepNumber) {
+            if (stepNumber === 2 && !isPlaying) {
+                bgMusic.play().then(() => {
+                    isPlaying = true;
+                    document.querySelector('.music-btn').innerText = '❚❚';
+                }).catch(() => console.log("Autoplay blocked"));
+            }
+
+            document.querySelectorAll('.step').forEach(step => step.classList.remove('active'));
+            document.getElementById('step' + stepNumber).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function collectGift(btn) {
+            btn.classList.add('collected');
+            giftsCollected++;
+            document.getElementById('counter-badge').innerText = giftsCollected + " / 6 hadiah terkumpul";
+
+            if (giftsCollected >= 6) {
+                document.getElementById('counter-badge').innerText = "Wah! Lengkap! 💛 Kadonya jadi buat kamu";
+                document.getElementById('counter-badge').style.background = '#ffe6e9';
+                document.getElementById('btn-step2-next').style.display = 'inline-block';
+            }
+        }
+
+        function checkCat(card, isTarget) {
+            if (isTarget) {
+                card.style.borderColor = "#ff758c";
+                card.style.background = "#fff0f5";
+                document.getElementById('found-envelope').style.display = 'block';
+            } else {
+                card.style.opacity = "0.3";
+                card.style.pointerEvents = "none";
+            }
+        }
+
+        function toggleMusic() {
+            let btn = document.querySelector('.music-btn');
+            if (bgMusic.paused) {
+                bgMusic.play();
+                btn.innerText = '❚❚';
+                isPlaying = true;
+            } else {
+                bgMusic.pause();
+                btn.innerText = '▶';
+                isPlaying = false;
+            }
+        }
+
+        /* ----------------------------------------------------
+           PARTICLE DISSOLVE & ASSEMBLE ENGINE (PURE BLACK BG)
+        ---------------------------------------------------- */
+        function startParticleAnimation() {
+            document.querySelectorAll('.step').forEach(step => step.classList.remove('active'));
+            document.getElementById('step-anim').classList.add('active');
+            document.getElementById('main-container').classList.add('dark-mode');
+
+            const canvas = document.getElementById('particleCanvas');
+            const ctx = canvas.getContext('2d');
+
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+
+            const words = ["3", "2", "1", "For", "My", "Girlfriend", "Syaa ❤️"];
+            let wordIndex = 0;
+
+            const particleCount = 450;
+            const particles = [];
+
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 6,
+                    vy: (Math.random() - 0.5) * 6,
+                    targetX: Math.random() * canvas.width,
+                    targetY: Math.random() * canvas.height,
+                    radius: Math.random() * 2 + 1.5
+                });
+            }
+
+            function getTextTargets(text) {
+                const offCanvas = document.createElement('canvas');
+                offCanvas.width = canvas.width;
+                offCanvas.height = canvas.height;
+                const offCtx = offCanvas.getContext('2d');
+
+                offCtx.fillStyle = '#ffffff';
+                let fontSize = text.length > 5 ? 42 : 75;
+                offCtx.font = `bold ${fontSize}px Poppins, sans-serif`;
+                offCtx.textAlign = 'center';
+                offCtx.textBaseline = 'middle';
+                offCtx.fillText(text, canvas.width / 2, canvas.height / 2);
+
+                const imgData = offCtx.getImageData(0, 0, canvas.width, canvas.height).data;
+                const points = [];
+
+                for (let y = 0; y < canvas.height; y += 4) {
+                    for (let x = 0; x < canvas.width; x += 4) {
+                        const alpha = imgData[(y * canvas.width + x) * 4 + 3];
+                        if (alpha > 128) {
+                            points.push({ x: x, y: y });
+                        }
+                    }
+                }
+                return points;
+            }
+
+            function updateWordTargets() {
+                if (wordIndex >= words.length) {
+                    // Animasi Selesai, kembali terang & masuk ke Step 4
+                    document.getElementById('main-container').classList.remove('dark-mode');
+                    nextStep(4);
+                    return;
+                }
+
+                const targets = getTextTargets(words[wordIndex]);
+
+                for (let i = 0; i < particles.length; i++) {
+                    if (targets.length > 0) {
+                        const targetPt = targets[i % targets.length];
+                        particles[i].targetX = targetPt.x;
+                        particles[i].targetY = targetPt.y;
+                    } else {
+                        particles[i].targetX = canvas.width / 2;
+                        particles[i].targetY = canvas.height / 2;
+                    }
+                    particles[i].vx = (Math.random() - 0.5) * 12;
+                    particles[i].vy = (Math.random() - 0.5) * 12;
+                }
+
+                wordIndex++;
+                setTimeout(updateWordTargets, 1300);
+            }
+
+            function render() {
+                // Background Hitam Pekat dengan efek trail partikel putih
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.25)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                for (let p of particles) {
+                    p.x += (p.targetX - p.x) * 0.12 + p.vx;
+                    p.y += (p.targetY - p.y) * 0.12 + p.vy;
+
+                    p.vx *= 0.82;
+                    p.vy *= 0.82;
+
+                    // Bola-bola putih glowing terang di atas background hitam
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.shadowColor = '#ffffff';
+                    ctx.shadowBlur = 6;
+                    ctx.fill();
+                }
+
+                if (wordIndex <= words.length) {
+                    requestAnimationFrame(render);
+                }
+            }
+
+            updateWordTargets();
+            render();
+        }
+    </script>
+</body>
+</html>
